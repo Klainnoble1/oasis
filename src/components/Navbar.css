@@ -1,0 +1,110 @@
+.navbar {
+  background-color: var(--cream);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 30px;
+  letter-spacing: -0.06em;
+  line-height: 0.75;
+}
+
+.logo span {
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  margin-left: 2px;
+  margin-top: 8px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  margin-left: auto;
+  margin-right: 44px;
+}
+
+.nav-link {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.nav-link:hover {
+  color: var(--moss);
+}
+
+.nav-actions {
+  align-items: center;
+  display: flex;
+  gap: 23px;
+}
+
+.search-button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  height: 20px;
+  padding: 0;
+  width: 20px;
+}
+
+.search-button svg {
+  fill: none;
+  height: 18px;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-width: 1.5;
+  width: 18px;
+}
+
+.cart-link {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.cart-link span {
+  align-items: center;
+  background: var(--ink);
+  border-radius: 50%;
+  color: var(--cream);
+  display: inline-flex;
+  font-size: 9px;
+  height: 18px;
+  justify-content: center;
+  letter-spacing: 0;
+  margin-left: 5px;
+  width: 18px;
+}
+
+@media (max-width: 680px) {
+  .navbar-container {
+    height: 66px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+  }
+}
