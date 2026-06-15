@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { slugifyBook } from "@/lib/amazon-books";
 import { getCatalogBooks } from "@/lib/catalog-db";
 import { createSupabaseAdmin } from "@/lib/supabase";
 
@@ -13,18 +14,11 @@ function boolean(form: FormData, key: string) {
   return form.get(key) === "true" || form.get(key) === "on";
 }
 
-function slugify(value: string) {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
-  return NextResponse.json({ books: await getCatalogBooks() });
+  return NextResponse.json({ books: await getCatalogBooks({ timeoutMs: 5000 }) });
 }
 
 export async function POST(request: Request) {
@@ -34,7 +28,7 @@ export async function POST(request: Request) {
 
   const form = await request.formData();
   const title = text(form, "title");
-  const slug = slugify(text(form, "slug") || title);
+  const slug = slugifyBook(text(form, "slug") || title);
   const price = Number(text(form, "price"));
   const pages = Number(text(form, "pages"));
   if (
@@ -51,7 +45,7 @@ export async function POST(request: Request) {
   }
 
   const supabase = createSupabaseAdmin();
-  let coverImageUrl: string | null = null;
+  let coverImageUrl: string | null = text(form, "coverImageUrl") || null;
   const image = form.get("image");
   if (image instanceof File && image.size > 0) {
     if (!allowedImageTypes.has(image.type) || image.size > 5 * 1024 * 1024) {

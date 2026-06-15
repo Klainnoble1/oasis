@@ -5,8 +5,7 @@ import { useRouter } from "next/navigation";
 import type { Book } from "@/lib/catalog";
 
 const categories = [
-  "Art", "Architecture", "Culture", "Design", "Fiction", "Food",
-  "Magazines", "Nature", "Photography", "Travel",
+  "Biography", "Children's", "Culture", "Fiction", "Poetry", "Self Help",
 ];
 
 export default function AdminCatalog() {
@@ -53,6 +52,20 @@ export default function AdminCatalog() {
     if (response.ok) void loadBooks();
   }
 
+  async function importAmazon(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const response = await fetch("/api/admin/books/amazon", {
+      method: "POST",
+      body: new FormData(event.currentTarget),
+    });
+    const result = (await response.json()) as { message?: string; error?: string };
+    setMessage(result.message ?? result.error ?? "Unable to import Amazon book.");
+    if (response.ok) {
+      event.currentTarget.reset();
+      void loadBooks();
+    }
+  }
+
   async function logout() {
     await fetch("/api/admin/logout", { method: "POST" });
     router.push("/admin/login");
@@ -86,6 +99,7 @@ export default function AdminCatalog() {
             <label>Cover label<input name="eyebrow" placeholder="Oasis catalog" /></label>
             <label>Cover title<input name="coverTitle" placeholder="Defaults to title" /></label>
             <label className="admin-wide">Description<textarea name="description" required /></label>
+            <label className="admin-wide">Cover image URL<input name="coverImageUrl" type="url" placeholder="https://..." /></label>
             <label className="admin-wide">Cover image<input name="image" type="file" accept="image/jpeg,image/png,image/webp" /></label>
             <label className="admin-checkbox"><input name="featured" type="checkbox" /> Featured</label>
             <label className="admin-checkbox"><input name="newArrival" type="checkbox" /> New arrival</label>
@@ -93,6 +107,14 @@ export default function AdminCatalog() {
           </form>
         </section>
         <section className="admin-panel">
+          <h2>Amazon import</h2>
+          <form className="admin-book-form" onSubmit={importAmazon}>
+            <label className="admin-wide">Amazon product URL<input name="amazonUrl" type="url" required placeholder="https://www.amazon.com/dp/..." /></label>
+            <label>Category<select name="category" required>{categories.map((category) => <option key={category}>{category}</option>)}</select></label>
+            <label className="admin-checkbox"><input name="featured" type="checkbox" /> Featured</label>
+            <label className="admin-checkbox"><input name="newArrival" type="checkbox" defaultChecked /> New arrival</label>
+            <button className="primary-button admin-wide" type="submit">Import book</button>
+          </form>
           <h2>CSV import</h2>
           <p className="admin-help">Import catalog rows in bulk. Required columns: <code>slug,title,author,price,category</code>.</p>
           <form className="admin-import-form" onSubmit={importCsv}>

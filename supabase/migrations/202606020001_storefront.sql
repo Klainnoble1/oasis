@@ -86,61 +86,55 @@ create policy "Public catalog is readable"
 
 insert into public.books (
   slug, title, author, price, cover, eyebrow, cover_title, category,
-  description, format, pages, published, featured, new_arrival
+  description, format, pages, published, cover_image_url, featured, new_arrival
 ) values
   (
-    'rooms-for-living', 'Rooms for Living', 'Ayo Akinola', 42.00,
-    'cover-sand', 'Field Notes 01', E'ROOMS\nFOR\nLIVING', 'Architecture',
-    'An intimate study of the rooms that hold our daily rituals, from shared kitchens to quiet corners. Akinola pairs concise essays with warm observations on light, objects, and belonging.',
-    'Hardcover', 192, '2026', true, false
+    'the-adventures-of-tortoise', 'The Adventures of Tortoise', 'Adebayo Bamitale', 12.00,
+    'cover-sand', 'Folktales', E'THE\nADVENTURES\nOF TORTOISE', 'Children''s',
+    'A children''s story collection built around the classic trickster figure. The listing invites readers into stories that move slowly but stay with them long after the book is closed.',
+    'Paperback', 146, '2025',
+    'https://images-na.ssl-images-amazon.com/images/P/B0GV8NDWYV.01._SX450_SY635_SCLZZZZZZZ_.jpg',
+    true, false
   ),
   (
-    'the-shape-of-water', 'The Shape of Water', 'Marin Cole', 28.00,
-    'cover-blue', 'New Ecology', E'THE SHAPE\nOF WATER', 'Nature',
-    'A visual field guide to rivers, rainfall, and the changing edges of the coast. Cole traces the relationship between water, memory, and the built environment.',
-    'Paperback', 144, '2026', true, false
+    'the-gods-that-kill', 'The gods That Kill', 'Adebayo Bamitale', 11.00,
+    'cover-blue', 'Fiction', E'THE GODS\nTHAT KILL', 'Fiction',
+    'A compact work by Adebayo Bamitale, available on Amazon in paperback and Kindle editions, exploring the force and consequences of beliefs powerful enough to destroy.',
+    'Paperback', 132, '2024',
+    'https://images-na.ssl-images-amazon.com/images/P/B0DBWSFQZ1.01._SX450_SY635_SCLZZZZZZZ_.jpg',
+    true, false
   ),
   (
-    'small-garden', 'Small Garden', 'Kemi Fatoba', 34.00,
-    'cover-green', 'Oasis Editions', E'SMALL\nGARDEN', 'Nature',
-    'Practical and reflective notes for growing in limited space. Fatoba offers an unhurried guide to balconies, windowsills, courtyards, and the seasons between.',
-    'Hardcover', 176, '2025', true, false
+    'reparation-and-psychological-rehabilitation', 'Reparation and Psychological Rehabilitation', 'Adebayo Bamitale', 12.00,
+    'cover-green', 'Africa', E'REPARATION\nAND\nPSYCHOLOGICAL\nREHABILITATION', 'Culture',
+    'Subtitled The New Struggle for the Emancipation of Africa, this nonfiction work examines reparation and psychological rehabilitation as part of a wider conversation about African emancipation.',
+    'Paperback', 152, '2024',
+    'https://images-na.ssl-images-amazon.com/images/P/1522950850.01._SX450_SY635_SCLZZZZZZZ_.jpg',
+    true, false
   ),
   (
-    'a-quiet-saturday', 'A Quiet Saturday', 'Osei Mensah', 19.00,
-    'cover-ink', 'No. 08', E'A QUIET\nSATURDAY', 'Fiction',
-    'A compact collection of stories about errands, chance meetings, and the small shifts that alter an ordinary weekend.',
-    'Paperback', 128, '2025', true, false
+    'the-kings-feast-and-other-poems', 'The King''s Feast: And Other Poems', 'Adebayo, Adekunle, and Ayodeji Bamitale', 7.78,
+    'cover-ink', 'Poetry', E'THE KING''S\nFEAST', 'Poetry',
+    'A family poetry collection written by Adebayo, Ayodeji, and Adekunle Bamitale. Each poem is marked by author, gathering old and new pieces around feeling, yearning, laughter, philosophy, and the human spirit.',
+    'Paperback', 130, '2015',
+    'https://images-na.ssl-images-amazon.com/images/P/1522956182.01._SX450_SY635_SCLZZZZZZZ_.jpg',
+    true, false
   ),
   (
-    'common-ground', 'Common Ground', 'Arlo Parks', 31.00,
-    'cover-rust', 'Places / People', E'COMMON\nGROUND', 'Culture',
-    'A collection of conversations about public space, neighborhood memory, and the places that bring us together.',
-    'Paperback', 168, '2026', false, true
+    'power-attitudes-that-get-you-faster-to-your-goals', 'Power Attitudes That Get You Faster To Your Goals', 'Adebayo Bamitale', 10.00,
+    'cover-rust', 'Goals', E'POWER\nATTITUDES', 'Self Help',
+    'A training guide focused on spiritual and mental principles for personal transformation, goal setting, and faster progress toward the outcomes readers want.',
+    'Paperback', 120, '2015',
+    'https://images-na.ssl-images-amazon.com/images/P/1522959904.01._SX450_SY635_SCLZZZZZZZ_.jpg',
+    false, true
   ),
   (
-    'ways-of-seeing-lagos', 'Ways of Seeing Lagos', 'Tade Adekunle', 45.00,
-    'cover-yellow', 'City Reader', E'WAYS OF\nSEEING\nLAGOS', 'Photography',
-    'A photographic walk through Lagos, attentive to movement, improvisation, color, and the layered life of the street.',
-    'Hardcover', 224, '2026', false, true
-  ),
-  (
-    'the-listening-room', 'The Listening Room', 'Sara Ajayi', 24.00,
-    'cover-lilac', 'Journal 14', E'THE\nLISTENING\nROOM', 'Culture',
-    'Essays on music, domestic space, and the private rituals that turn a room into a place of attention.',
-    'Paperback', 152, '2026', false, true
-  ),
-  (
-    'natural-forms', 'Natural Forms', 'Studio Nami', 38.00,
-    'cover-clay', 'Object Studies', E'NATURAL\nFORMS', 'Design',
-    'A studio notebook exploring organic shapes in ceramics, furniture, and everyday tools.',
-    'Hardcover', 208, '2026', false, true
-  ),
-  (
-    'after-the-rain', 'After the Rain', 'Mira Okafor', 17.00,
-    'cover-mint', 'Short Stories', E'AFTER\nTHE RAIN', 'Fiction',
-    'Tender, precise stories of return, missed trains, wet pavements, and conversations that arrive a little late.',
-    'Paperback', 112, '2026', false, true
+    'chief-obafemi-awolowo-a-pillar-of-guiding-light', 'Chief Obafemi Awolowo (1909-1987): A Pillar Of Guiding Light', 'Adebayo Bamitale', 4.99,
+    'cover-yellow', 'Biography', E'CHIEF\nOBAFEMI\nAWOLOWO', 'Biography',
+    'A Kindle biography of Chief Obafemi Awolowo, presenting the Nigerian statesman as a politician whose work centered political economy and popular empowerment.',
+    'Kindle', 68, '2020',
+    'https://images-na.ssl-images-amazon.com/images/P/B08419F2YV.01._SX450_SY635_SCLZZZZZZZ_.jpg',
+    false, true
   )
 on conflict (slug) do update set
   title = excluded.title,
@@ -154,6 +148,7 @@ on conflict (slug) do update set
   format = excluded.format,
   pages = excluded.pages,
   published = excluded.published,
+  cover_image_url = excluded.cover_image_url,
   featured = excluded.featured,
   new_arrival = excluded.new_arrival,
   updated_at = now();

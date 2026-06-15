@@ -39,21 +39,36 @@ function mapBook(row: BookRow): Book {
   };
 }
 
-export async function getCatalogBooks() {
-  const { data, error } = await createSupabaseAdmin()
-    .from("books")
-    .select("*")
-    .order("created_at");
-
-  return error ? books : (data as BookRow[]).map(mapBook);
+async function withCatalogFallback<T>(
+  query: PromiseLike<{ data: T | null; error: unknown }>,
+  timeoutMs: number,
+) {
+  const timeout = new Promise<never>((_, reject) => {
+    setTimeout(() => reject(new Error("Catalog database request timed out.")), timeoutMs);
+  });
+  return Promise.race([query, timeout]);
 }
 
-export async function getCatalogBook(slug: string) {
-  const { data, error } = await createSupabaseAdmin()
-    .from("books")
-    .select("*")
-    .eq("slug", slug)
-    .maybeSingle();
+export async function getCatalogBooks({ timeoutMs = 700 } = {}) {
+  try {
+    const { data, error } = await withCatalogFallback(
+      createSupabaseAdmin().from("books").select("*").order("created_at"),
+      timeoutMs,
+    );
+    return error || !data ? books : (data as BookRow[]).map(mapBook);
+  } catch {
+    return books;
+  }
+}
 
-  return error || !data ? getBook(slug) : mapBook(data as BookRow);
+export async function getCatalogBook(slug: string, { timeoutMs = 700 } = {}) {
+  try {
+    const { data, error } = await withCatalogFallback(
+      createSupabaseAdmin().from("books").select("*").eq("slug", slug).maybeSingle(),
+      timeoutMs,
+    );
+    return error || !data ? getBook(slug) : mapBook(data as BookRow);
+  } catch {
+    return getBook(slug);
+  }
 }
