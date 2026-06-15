@@ -2,11 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import type { Book } from "@/lib/catalog";
-
-const categories = [
-  "Biography", "Children's", "Culture", "Fiction", "Poetry", "Self Help",
-];
+import { adminCategories, type Book } from "@/lib/catalog";
 
 export default function AdminCatalog() {
   const router = useRouter();
@@ -86,13 +82,13 @@ export default function AdminCatalog() {
       {message && <p className="admin-message">{message}</p>}
       <div className="admin-grid">
         <section className="admin-panel">
-          <h2>Add or update a book</h2>
+          <h2>Add or update a catalog item</h2>
           <form className="admin-book-form" onSubmit={saveBook}>
             <label>Title<input name="title" required /></label>
             <label>Slug<input name="slug" placeholder="Generated from title" /></label>
             <label>Author<input name="author" required /></label>
             <label>Price<input name="price" type="number" min="0" step="0.01" required /></label>
-            <label>Category<select name="category" required>{categories.map((category) => <option key={category}>{category}</option>)}</select></label>
+            <label>Category<select name="category" required>{adminCategories.map((category) => <option key={category}>{category}</option>)}</select></label>
             <label>Format<input name="format" placeholder="Paperback" required /></label>
             <label>Pages<input name="pages" type="number" min="1" required /></label>
             <label>Published<input name="published" placeholder="2026" required /></label>
@@ -107,10 +103,10 @@ export default function AdminCatalog() {
           </form>
         </section>
         <section className="admin-panel">
-          <h2>Amazon import</h2>
+          <h2>Amazon book import</h2>
           <form className="admin-book-form" onSubmit={importAmazon}>
             <label className="admin-wide">Amazon product URL<input name="amazonUrl" type="url" required placeholder="https://www.amazon.com/dp/..." /></label>
-            <label>Category<select name="category" required>{categories.map((category) => <option key={category}>{category}</option>)}</select></label>
+            <label>Category<select name="category" required>{adminCategories.map((category) => <option key={category}>{category}</option>)}</select></label>
             <label className="admin-checkbox"><input name="featured" type="checkbox" /> Featured</label>
             <label className="admin-checkbox"><input name="newArrival" type="checkbox" defaultChecked /> New arrival</label>
             <button className="primary-button admin-wide" type="submit">Import book</button>
@@ -125,7 +121,7 @@ export default function AdminCatalog() {
           <div className="admin-book-list">
             {books.map((book) => (
               <article key={book.slug}>
-                <div><strong>{book.title}</strong><p>{book.author}</p></div>
+                <div><strong>{book.title}</strong><p>{book.category} / {book.author}</p></div>
                 <span>${Number(book.price).toFixed(2)}</span>
               </article>
             ))}

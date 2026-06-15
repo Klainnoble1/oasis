@@ -39,6 +39,13 @@ function mapBook(row: BookRow): Book {
   };
 }
 
+function mergeCatalogRows(rows: BookRow[]) {
+  const merged = new Map<string, Book>();
+  books.forEach((book) => merged.set(book.slug, book));
+  rows.map(mapBook).forEach((book) => merged.set(book.slug, book));
+  return Array.from(merged.values());
+}
+
 async function withCatalogFallback<T>(
   query: PromiseLike<{ data: T | null; error: unknown }>,
   timeoutMs: number,
@@ -55,7 +62,7 @@ export async function getCatalogBooks({ timeoutMs = 700 } = {}) {
       createSupabaseAdmin().from("books").select("*").order("created_at"),
       timeoutMs,
     );
-    return error || !data ? books : (data as BookRow[]).map(mapBook);
+    return error || !data ? books : mergeCatalogRows(data as BookRow[]);
   } catch {
     return books;
   }

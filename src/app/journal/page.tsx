@@ -1,8 +1,13 @@
+import { BookCard } from "@/components/BookCard";
 import Navbar from "@/components/Navbar";
 import StoreFooter from "@/components/StoreFooter";
-import { journalEntries } from "@/lib/journals";
+import { getCatalogBooks } from "@/lib/catalog-db";
 
-export default function JournalPage() {
+export default async function JournalPage() {
+  const journalEntries = (await getCatalogBooks()).filter(
+    (book) => book.category === "Journals",
+  );
+
   return (
     <>
       <Navbar />
@@ -23,34 +28,7 @@ export default function JournalPage() {
           </div>
           <div className="book-grid catalog-grid">
             {journalEntries.map((entry) => (
-              <article className="journal-card" key={entry.slug}>
-                <a
-                  className="book-card-image"
-                  href={entry.sourceUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={entry.title}
-                >
-                  <div className="journal-cover">
-                    <span>{entry.type}</span>
-                    <strong>{entry.title}</strong>
-                    <em>{entry.year}</em>
-                  </div>
-                </a>
-                <div className="journal-card-meta">
-                  <h2>{entry.title}</h2>
-                  <p>{entry.authors}</p>
-                  <p>{entry.venue}</p>
-                  <div>
-                    {typeof entry.citations === "number" && (
-                      <span>{entry.citations} citations</span>
-                    )}
-                    <a href={entry.sourceUrl} target="_blank" rel="noreferrer">
-                      Scholar record
-                    </a>
-                  </div>
-                </div>
-              </article>
+              <BookCard book={entry} key={entry.slug} />
             ))}
           </div>
         </section>

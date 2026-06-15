@@ -1,8 +1,13 @@
+import { BookCard } from "@/components/BookCard";
 import Navbar from "@/components/Navbar";
 import StoreFooter from "@/components/StoreFooter";
-import { magazineEntries } from "@/lib/magazines";
+import { getCatalogBooks } from "@/lib/catalog-db";
 
-export default function MagazinesPage() {
+export default async function MagazinesPage() {
+  const magazineEntries = (await getCatalogBooks()).filter(
+    (book) => book.category === "Magazines",
+  );
+
   return (
     <>
       <Navbar />
@@ -23,20 +28,7 @@ export default function MagazinesPage() {
           </div>
           <div className="book-grid catalog-grid">
             {magazineEntries.map((entry) => (
-              <article className="journal-card" key={entry.slug}>
-                <div className="book-card-image">
-                  <div className="journal-cover magazine-cover">
-                    <span>{entry.issue}</span>
-                    <strong>{entry.title}</strong>
-                    <em>{entry.season}</em>
-                  </div>
-                </div>
-                <div className="journal-card-meta">
-                  <h2>{entry.title}</h2>
-                  <p>{entry.theme}</p>
-                  <p>{entry.description}</p>
-                </div>
-              </article>
+              <BookCard book={entry} key={entry.slug} />
             ))}
           </div>
         </section>

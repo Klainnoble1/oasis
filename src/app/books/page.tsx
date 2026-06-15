@@ -12,9 +12,10 @@ export default async function BooksPage({
 }) {
   const { category } = await searchParams;
   const books = await getCatalogBooks();
+  const bookCatalog = books.filter((book) => categories.includes(book.category));
   const filteredBooks = category
-    ? books.filter((book) => book.category === category)
-    : books;
+    ? bookCatalog.filter((book) => book.category === category)
+    : bookCatalog;
 
   return (
     <>

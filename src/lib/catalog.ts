@@ -16,6 +16,21 @@ export type Book = {
   newArrival?: boolean;
 };
 
+export const bookCategories = [
+  "Biography",
+  "Children's",
+  "Culture",
+  "Fiction",
+  "Poetry",
+  "Self Help",
+];
+
+export const adminCategories = [
+  ...bookCategories,
+  "Journals",
+  "Magazines",
+];
+
 export const books: Book[] = [
   {
     slug: "the-adventures-of-tortoise",
@@ -125,16 +140,238 @@ export const books: Book[] = [
       "https://images-na.ssl-images-amazon.com/images/P/B08419F2YV.01._SX450_SY635_SCLZZZZZZZ_.jpg",
     newArrival: true,
   },
+  {
+    slug: "road-safety-ai-enabled-pothole-detection-system",
+    title: "Road Safety for Everyone: An AI-enabled Pothole Detection System",
+    author: "A. Bamitale, P. Kumar, C. Maple, A. Khalid, M. Duffy, A. Lambert",
+    price: 9,
+    cover: "cover-blue",
+    eyebrow: "Conference paper",
+    coverTitle: "ROAD\nSAFETY\nFOR EVERYONE",
+    category: "Journals",
+    description:
+      "A 2026 IEEE conference paper on AI-enabled pothole detection and roadway condition assessment.",
+    format: "Digital paper",
+    pages: 5,
+    published: "2026",
+  },
+  {
+    slug: "demand-support-enterprise-applications-integration-nigeria",
+    title: "Demand and support for enterprise applications integration in Nigeria",
+    author: "F. A. Ehikhamenor, A. A. Bamitale, O. Owens-Ibie",
+    price: 8,
+    cover: "cover-green",
+    eyebrow: "Journal article",
+    coverTitle: "DEMAND\nAND\nSUPPORT",
+    category: "Journals",
+    description:
+      "A journal article from Information Development, 30(1), 80-94, examining enterprise applications integration in Nigeria.",
+    format: "Journal article",
+    pages: 15,
+    published: "2014",
+  },
+  {
+    slug: "survey-of-ict-and-education-in-africa-volume-one",
+    title: "Survey of ICT and Education In Africa (Vol. 1)",
+    author: "G. Farrell, S. Isaacs, M. Network",
+    price: 11,
+    cover: "cover-yellow",
+    eyebrow: "Report",
+    coverTitle: "SURVEY\nOF ICT\nAND EDUCATION",
+    category: "Journals",
+    description:
+      "A report in the Survey of ICT and Education in Africa series, volume 1.",
+    format: "Report",
+    pages: 80,
+    published: "2008",
+  },
+  {
+    slug: "evaluation-of-ethioinfo-utilization-in-ethiopia",
+    title: "Report of the Evaluation Of EthioInfo Utilization in Ethiopia",
+    author: "A. A. Bamitale",
+    price: 7,
+    cover: "cover-rust",
+    eyebrow: "Evaluation report",
+    coverTitle: "ETHIOINFO\nUTILIZATION",
+    category: "Journals",
+    description:
+      "An evaluation report on EthioInfo utilization in Ethiopia.",
+    format: "Report",
+    pages: 40,
+    published: "2009",
+  },
+  {
+    slug: "guru-and-wizard-intelligent-interfaces",
+    title:
+      "The guru and the wizard: psychological issues in the development and use of intelligent interfaces",
+    author: "A. A. Bamitale",
+    price: 8,
+    cover: "cover-lilac",
+    eyebrow: "Book chapter",
+    coverTitle: "THE GURU\nAND THE\nWIZARD",
+    category: "Journals",
+    description:
+      "A chapter in The Internet Society II: Advances in Education, Commerce & Governance, 36, 177.",
+    format: "Book chapter",
+    pages: 20,
+    published: "2006",
+  },
+  {
+    slug: "object-oriented-approach-developing-information-systems",
+    title: "Object-oriented Approach to Developing Information Systems",
+    author: "A. A. Bamitale",
+    price: 8,
+    cover: "cover-clay",
+    eyebrow: "Book chapter",
+    coverTitle: "OBJECT\nORIENTED\nAPPROACH",
+    category: "Journals",
+    description:
+      "A chapter in Information Science: Concepts, Models and Applications.",
+    format: "Book chapter",
+    pages: 24,
+    published: "2005",
+  },
+  {
+    slug: "ict-in-academics-university-of-ibadan",
+    title:
+      "Information and Communication Technology in Academics: An Initiative at the University of Ibadan, Nigeria.",
+    author: "R. O. Agbonlahor, A. A. Bamitale, E. U. Okike",
+    price: 8,
+    cover: "cover-mint",
+    eyebrow: "Journal article",
+    coverTitle: "ICT IN\nACADEMICS",
+    category: "Journals",
+    description:
+      "A Journal of Digital Content article, 1(1), 56-61, on ICT in academics at the University of Ibadan.",
+    format: "Journal article",
+    pages: 6,
+    published: "2003",
+  },
+  {
+    slug: "computer-aided-coaching-university-of-ibadan-chess-team",
+    title:
+      "Athletes Perception of the Effectiveness of Computer Aided Coaching Technique: Case Study of the University of Ibadan Chess Team",
+    author: "A. Bamitale, O. Adeyemi",
+    price: 7,
+    cover: "cover-ink",
+    eyebrow: "Conference paper",
+    coverTitle: "COMPUTER\nAIDED\nCOACHING",
+    category: "Journals",
+    description:
+      "A conference paper from the Proceedings of NUGA Forum 2002.",
+    format: "Conference paper",
+    pages: 12,
+    published: "2002",
+  },
+  {
+    slug: "reparation-and-psychological-rehabilitation-africa",
+    title:
+      "Reparation and Psychological Rehabilitation: The New Struggle for the Emancipation of Africa",
+    author: "A. Bamitale",
+    price: 12,
+    cover: "cover-sand",
+    eyebrow: "Book",
+    coverTitle: "REPARATION\nAND\nPSYCHOLOGICAL\nREHABILITATION",
+    category: "Journals",
+    description:
+      "A research catalog listing for Reparation and Psychological Rehabilitation: The New Struggle for the Emancipation of Africa.",
+    format: "Book",
+    pages: 152,
+    published: "1995",
+  },
+  {
+    slug: "oasis-reader-vol-01",
+    title: "Oasis Reader Vol. 01",
+    author: "Oasis Books",
+    price: 14,
+    cover: "cover-yellow",
+    eyebrow: "Volume 01",
+    coverTitle: "OASIS\nREADER\nVOL. 01",
+    category: "Magazines",
+    description:
+      "Essays, interviews, and short notes on books, home, city life, and the rituals that make a reading practice.",
+    format: "Magazine",
+    pages: 72,
+    published: "Spring / Summer",
+  },
+  {
+    slug: "oasis-journal-reading-list-06",
+    title: "Oasis Journal: Reading List 06",
+    author: "Oasis Books",
+    price: 9,
+    cover: "cover-green",
+    eyebrow: "Reading List 06",
+    coverTitle: "OASIS\nJOURNAL",
+    category: "Magazines",
+    description:
+      "A compact magazine issue gathering interiors, essays, and observations on the places we choose to call home.",
+    format: "Magazine",
+    pages: 48,
+    published: "Current issue",
+  },
+  {
+    slug: "field-notes-on-print",
+    title: "Field Notes on Print",
+    author: "Oasis Books",
+    price: 12,
+    cover: "cover-clay",
+    eyebrow: "Field Notes 02",
+    coverTitle: "FIELD\nNOTES\nON PRINT",
+    category: "Magazines",
+    description:
+      "A tactile look at independent publishing, cover design, paper choices, and the small decisions behind printed work.",
+    format: "Magazine",
+    pages: 64,
+    published: "2026",
+  },
+  {
+    slug: "city-shelves",
+    title: "City Shelves",
+    author: "Oasis Books",
+    price: 12,
+    cover: "cover-blue",
+    eyebrow: "City Reader 01",
+    coverTitle: "CITY\nSHELVES",
+    category: "Magazines",
+    description:
+      "A magazine issue about public space, bookshops, neighborhood memory, and how cities shape what we read.",
+    format: "Magazine",
+    pages: 60,
+    published: "2026",
+  },
+  {
+    slug: "slow-pages",
+    title: "Slow Pages",
+    author: "Oasis Books",
+    price: 10,
+    cover: "cover-rust",
+    eyebrow: "Journal 14",
+    coverTitle: "SLOW\nPAGES",
+    category: "Magazines",
+    description:
+      "Short essays and visual notes on slowing down, rereading, and keeping a meaningful stack close at hand.",
+    format: "Magazine",
+    pages: 54,
+    published: "2025",
+  },
+  {
+    slug: "small-press-review",
+    title: "Small Press Review",
+    author: "Oasis Books",
+    price: 11,
+    cover: "cover-mint",
+    eyebrow: "Review 03",
+    coverTitle: "SMALL\nPRESS\nREVIEW",
+    category: "Magazines",
+    description:
+      "A curated survey of small-press titles, overlooked reissues, and independent publishers worth following.",
+    format: "Magazine",
+    pages: 58,
+    published: "2025",
+  },
 ];
 
-export const categories = [
-  "Biography",
-  "Children's",
-  "Culture",
-  "Fiction",
-  "Poetry",
-  "Self Help",
-];
+export const categories = bookCategories;
 
 export function formatPrice(price: number) {
   return `$${price.toFixed(2)}`;
