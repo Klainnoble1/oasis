@@ -24,7 +24,7 @@ export default function Navbar() {
         </Link>
         <nav className="nav-links">
           <Link href="/books" className="nav-link">Books</Link>
-          <Link href="/books" className="nav-link">Magazines</Link>
+          <Link href="/magazines" className="nav-link">Magazines</Link>
           <Link href="/journal" className="nav-link">Journal</Link>
           <Link href="/about" className="nav-link">About</Link>
         </nav>

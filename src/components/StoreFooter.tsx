@@ -12,7 +12,7 @@ export default function StoreFooter() {
           <p className="footer-title">Shop</p>
           <Link href="/books">All books</Link>
           <Link href="/books">New arrivals</Link>
-          <Link href="/books">Magazines</Link>
+          <Link href="/magazines">Magazines</Link>
         </div>
         <div>
           <p className="footer-title">Oasis</p>

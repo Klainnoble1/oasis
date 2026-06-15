@@ -684,6 +684,19 @@ h2 {
   background: #dec7ac;
 }
 
+.magazine-cover {
+  background: #d8c783;
+  color: #2d342b;
+}
+
+.journal-card:nth-child(3n + 2) .magazine-cover {
+  background: #b9c7b2;
+}
+
+.journal-card:nth-child(3n) .magazine-cover {
+  background: #d9b39d;
+}
+
 .journal-card:hover .journal-cover {
   transform: translateY(-7px);
 }
