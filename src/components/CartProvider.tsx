@@ -2,6 +2,7 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -43,36 +44,53 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [hydrated, items]);
 
+  const addItem = useCallback(
+    (slug: string) =>
+      setItems((current) => {
+        const existing = current.find((item) => item.slug === slug);
+        return existing
+          ? current.map((item) =>
+              item.slug === slug
+                ? { ...item, quantity: Math.min(10, item.quantity + 1) }
+                : item,
+            )
+          : [...current, { slug, quantity: 1 }];
+      }),
+    [],
+  );
+
+  const updateItem = useCallback(
+    (slug: string, quantity: number) =>
+      setItems((current) =>
+        quantity < 1
+          ? current.filter((item) => item.slug !== slug)
+          : current.map((item) =>
+              item.slug === slug
+                ? { ...item, quantity: Math.min(10, quantity) }
+                : item,
+            ),
+      ),
+    [],
+  );
+
+  const removeItem = useCallback(
+    (slug: string) =>
+      setItems((current) => current.filter((item) => item.slug !== slug)),
+    [],
+  );
+
+  const clearCart = useCallback(() => setItems([]), []);
+
   const value = useMemo(
     () => ({
       items,
       count: items.reduce((total, item) => total + item.quantity, 0),
-      addItem: (slug: string) =>
-        setItems((current) => {
-          const existing = current.find((item) => item.slug === slug);
-          return existing
-            ? current.map((item) =>
-                item.slug === slug
-                  ? { ...item, quantity: Math.min(10, item.quantity + 1) }
-                  : item,
-              )
-            : [...current, { slug, quantity: 1 }];
-        }),
-      updateItem: (slug: string, quantity: number) =>
-        setItems((current) =>
-          quantity < 1
-            ? current.filter((item) => item.slug !== slug)
-            : current.map((item) =>
-                item.slug === slug
-                  ? { ...item, quantity: Math.min(10, quantity) }
-                  : item,
-              ),
-        ),
-      removeItem: (slug: string) =>
-        setItems((current) => current.filter((item) => item.slug !== slug)),
-      clearCart: () => setItems([]),
+      addItem,
+      updateItem,
+      removeItem,
+      clearCart,
     }),
-    [items],
+    [addItem, clearCart, items, removeItem, updateItem],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

@@ -22,9 +22,18 @@ type Quote = {
 };
 
 export default function CartPage() {
-  const { items, updateItem, removeItem, clearCart } = useCart();
+  const { items, updateItem, removeItem } = useCart();
   const [quote, setQuote] = useState<Quote | null>(null);
   const [message, setMessage] = useState("");
+  const [processing, setProcessing] = useState(false);
+
+  useEffect(() => {
+    if (window.location.search.includes("checkout=cancelled")) {
+      queueMicrotask(() => {
+        setMessage("Checkout was cancelled. Your cart is still here.");
+      });
+    }
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -42,10 +51,12 @@ export default function CartPage() {
     };
   }, [items]);
 
-  async function placeOrder(event: FormEvent<HTMLFormElement>) {
+  async function startCheckout(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setProcessing(true);
+    setMessage("");
     const form = new FormData(event.currentTarget);
-    const response = await fetch("/api/orders", {
+    const response = await fetch("/api/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -58,15 +69,14 @@ export default function CartPage() {
       }),
     });
     const result = (await response.json()) as {
-      order?: { id: string };
+      url?: string;
       error?: string;
     };
-    if (result.order) {
-      setMessage(`Order ${result.order.id} received. Check your email for next steps.`);
-      clearCart();
-      event.currentTarget.reset();
+    if (result.url) {
+      window.location.href = result.url;
     } else {
-      setMessage(result.error ?? "The order could not be submitted.");
+      setMessage(result.error ?? "Stripe checkout could not be started.");
+      setProcessing(false);
     }
   }
 
@@ -123,11 +133,13 @@ export default function CartPage() {
               <div><span>Subtotal</span><span>{formatPrice(quote.subtotal)}</span></div>
               <div><span>Shipping</span><span>{quote.shipping ? formatPrice(quote.shipping) : "Free"}</span></div>
               <div className="checkout-total"><span>Total</span><strong>{formatPrice(quote.total)}</strong></div>
-              <form onSubmit={placeOrder}>
+              <form onSubmit={startCheckout}>
                 <input name="name" placeholder="Full name" required />
                 <input name="email" type="email" placeholder="Email address" required />
                 <textarea name="address" placeholder="Delivery address" required />
-                <button className="primary-button" type="submit">Place order</button>
+                <button className="primary-button" type="submit" disabled={processing}>
+                  {processing ? "Opening Stripe..." : "Pay with Stripe"}
+                </button>
               </form>
               {message && <p className="checkout-message">{message}</p>}
             </aside>
