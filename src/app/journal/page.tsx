@@ -1,60 +1,58 @@
 import Navbar from "@/components/Navbar";
 import StoreFooter from "@/components/StoreFooter";
-import { getScholarProfileUrl, journalEntries } from "@/lib/journals";
+import { journalEntries } from "@/lib/journals";
 
 export default function JournalPage() {
-  const journalArticles = journalEntries.filter(
-    (entry) => entry.type === "Journal article",
-  );
   return (
     <>
       <Navbar />
       <main className="journal-page">
         <header className="container page-header">
-          <p className="section-kicker">Adebayo Bamitale</p>
-          <h1>Research journals &amp; publications.</h1>
+          <p className="section-kicker">Journal catalog</p>
+          <h1>Journals &amp; publications.</h1>
           <p>
-            A Scholar-sourced list of journal articles, conference papers,
-            reports, and related publications connected to Adebayo Bamitale.
+            Browse journal articles, conference papers, reports, and related
+            publications from the current research catalog.
           </p>
         </header>
 
-        <section className="container journal-summary">
-          <div>
-            <span>{journalEntries.length}</span>
-            <p>Scholar-listed works</p>
+        <section className="container catalog-content">
+          <div className="catalog-results">
+            <p>{journalEntries.length} titles</p>
+            <span>Scholar-sourced records</span>
           </div>
-          <div>
-            <span>{journalArticles.length}</span>
-            <p>Journal articles</p>
-          </div>
-          <a href={getScholarProfileUrl()} target="_blank" rel="noreferrer">
-            View Google Scholar profile
-          </a>
-        </section>
-
-        <section className="container journal-list">
-          {journalEntries.map((entry) => (
-            <article className="journal-entry" key={entry.slug}>
-              <div className="journal-entry-meta">
-                <span>{entry.year}</span>
-                <span>{entry.type}</span>
-              </div>
-              <div className="journal-entry-copy">
-                <h2>{entry.title}</h2>
-                <p>{entry.authors}</p>
-                <p>{entry.venue}</p>
-                <div className="journal-entry-actions">
-                  {typeof entry.citations === "number" && (
-                    <span>{entry.citations} citations</span>
-                  )}
-                  <a href={entry.sourceUrl} target="_blank" rel="noreferrer">
-                    Scholar record
-                  </a>
+          <div className="book-grid catalog-grid">
+            {journalEntries.map((entry) => (
+              <article className="journal-card" key={entry.slug}>
+                <a
+                  className="book-card-image"
+                  href={entry.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={entry.title}
+                >
+                  <div className="journal-cover">
+                    <span>{entry.type}</span>
+                    <strong>{entry.title}</strong>
+                    <em>{entry.year}</em>
+                  </div>
+                </a>
+                <div className="journal-card-meta">
+                  <h2>{entry.title}</h2>
+                  <p>{entry.authors}</p>
+                  <p>{entry.venue}</p>
+                  <div>
+                    {typeof entry.citations === "number" && (
+                      <span>{entry.citations} citations</span>
+                    )}
+                    <a href={entry.sourceUrl} target="_blank" rel="noreferrer">
+                      Scholar record
+                    </a>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
         </section>
       </main>
       <StoreFooter />
