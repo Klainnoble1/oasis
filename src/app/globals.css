@@ -658,6 +658,132 @@ h2 {
   min-height: 650px;
 }
 
+.about-page,
+.contact-page {
+  min-height: 650px;
+}
+
+.about-hero .text-link {
+  margin-top: 28px;
+}
+
+.about-band {
+  background: #e7e5d9;
+}
+
+.about-band-grid {
+  display: grid;
+  gap: 70px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  padding-bottom: 86px;
+  padding-top: 86px;
+}
+
+.about-band h2 {
+  margin-top: 16px;
+  max-width: 610px;
+}
+
+.about-band p:not(.section-kicker),
+.about-values p,
+.contact-panel p:not(.section-kicker) {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.about-band p + p {
+  margin-top: 18px;
+}
+
+.about-values {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-bottom: 92px;
+  padding-top: 92px;
+}
+
+.about-values article,
+.contact-card,
+.contact-panel {
+  background: #efede4;
+  padding: 26px;
+}
+
+.about-values h2 {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.about-contact-strip {
+  align-items: center;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 28px;
+  justify-content: space-between;
+  padding-bottom: 108px;
+  padding-top: 34px;
+}
+
+.about-contact-strip h2 {
+  font-size: clamp(34px, 4vw, 54px);
+  margin-top: 10px;
+}
+
+.contact-layout {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.72fr);
+  padding-bottom: 120px;
+}
+
+.contact-card-list {
+  display: grid;
+  gap: 18px;
+}
+
+.contact-card p {
+  color: var(--moss);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+.contact-card a {
+  display: inline-block;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(32px, 4vw, 56px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.contact-card span {
+  color: var(--muted);
+  display: block;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.contact-panel {
+  align-self: start;
+}
+
+.contact-panel h2 {
+  font-size: 42px;
+  margin: 14px 0 18px;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
 .cart-page {
   min-height: 650px;
   padding-bottom: 120px;
@@ -1051,6 +1177,17 @@ footer div:not(.footer-bottom) > p:not(.footer-title) {
 
   .cart-layout {
     grid-template-columns: 1fr;
+  }
+
+  .about-band-grid,
+  .about-values,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about-contact-strip {
+    align-items: start;
+    flex-direction: column;
   }
 
   .admin-grid {

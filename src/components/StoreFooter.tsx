@@ -21,9 +21,10 @@ export default function StoreFooter() {
           <Link href="/contact">Contact</Link>
         </div>
         <div>
-          <p className="footer-title">Visit</p>
-          <p>14 Palm House Lane</p>
-          <p>Open Tue - Sat, 10 - 6</p>
+          <p className="footer-title">Contact</p>
+          <p>86-90 Paul Street</p>
+          <p>London, EC2A 4NE</p>
+          <p>Admin@Bayonson.com</p>
         </div>
       </div>
       <div className="container footer-bottom">
