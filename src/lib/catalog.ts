@@ -23,6 +23,7 @@ export const bookCategories = [
   "Fiction",
   "Poetry",
   "Self Help",
+  "Technology",
 ];
 
 export const adminCategories = [
@@ -138,6 +139,24 @@ export const books: Book[] = [
     published: "2020",
     coverImageUrl:
       "https://images-na.ssl-images-amazon.com/images/P/B08419F2YV.01._SX450_SY635_SCLZZZZZZZ_.jpg",
+    newArrival: true,
+  },
+  {
+    slug: "python-simplified-a-gentle-introduction-to-python-programming-language",
+    title: "Python Simplified: A Gentle Introduction to Python Programming Language",
+    author: "Adebayo Bamitale PhD",
+    price: 18.38,
+    cover: "cover-mint",
+    eyebrow: "Programming",
+    coverTitle: "PYTHON\nSIMPLIFIED",
+    category: "Technology",
+    description:
+      "A beginner-friendly Python tutorial that builds a solid programming foundation through clear explanations, hands-on exercises, and practical examples. The book introduces syntax, data types, variables, control structures, functions, standard data structures, libraries, object-oriented programming, file handling, exceptions, web development with Flask and Django, API work, and clean coding practices such as PEP 8.",
+    format: "Paperback",
+    pages: 245,
+    published: "2026",
+    coverImageUrl:
+      "https://images-na.ssl-images-amazon.com/images/P/B0GZ7XZXJ6.01._SX450_SY635_SCLZZZZZZZ_.jpg",
     newArrival: true,
   },
   {
