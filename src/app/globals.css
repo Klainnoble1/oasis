@@ -592,19 +592,29 @@ h2 {
 .product-page {
   display: grid;
   gap: 9%;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(260px, 420px) minmax(0, 1fr);
   padding-bottom: 120px;
   padding-top: 72px;
 }
 
 .product-visual {
+  align-self: start;
   background: #ece9df;
+  display: grid;
+  justify-items: center;
+  overflow: hidden;
   padding: 58px 20%;
+}
+
+.product-visual .book-cover {
+  min-height: 0;
+  width: min(100%, 330px);
 }
 
 .product-copy {
   align-self: center;
   max-width: 570px;
+  min-width: 0;
 }
 
 .product-copy h1 {
@@ -1175,6 +1185,10 @@ footer div:not(.footer-bottom) > p:not(.footer-title) {
     padding: 48px 24%;
   }
 
+  .product-visual .book-cover {
+    width: min(100%, 300px);
+  }
+
   .cart-layout {
     grid-template-columns: 1fr;
   }
@@ -1310,6 +1324,10 @@ footer div:not(.footer-bottom) > p:not(.footer-title) {
 
   .product-visual {
     padding: 35px 20%;
+  }
+
+  .product-visual .book-cover {
+    width: min(100%, 250px);
   }
 
   .product-copy h1 {
